@@ -97,56 +97,76 @@ B210 es la tarjeta que se esta configurando, esta referencia se cambia si es otr
 A continuación se instalan los paquetes *.deb generados en el paso anterior y que se encuentran almacenados en la carpeta
 
 $ cd BUILDS/fecha-de-compilación
+$ sudo dpkg -i *.deb
 
-Terminando la instalación de los paquetes pedirá 2 veces confirmación de reemplazo de 2 paquetes del sistema y ser reemplazados por paquetes de openbts, a lo que se responde afirmativamente, (esto con el fin de que asterisk funcione correctamente).
+Terminando la instalación de los paquetes pedirá 2 veces confirmación de reemplazo de 2 configuraciones del sistema y ser reemplazados por configuraciones necesarias de openbts, a lo que se responde afirmativamente, (esto con el fin de que asterisk funcione correctamente).
 
 Hasta aquí ya esta instalado openbts, se requiere reiniciar el sistema operativo para que todos los cambios realizados queden asignados correctamente.
 
+Luego de reiniciar, se inician los servicios instalados
+
+$ sudo start sipauthserve
+$ sudo start smqueue
+$ sudo start asterisk
+$ sudo start openbts
+
+Algunos segundos despues se enciende el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo esta configurado correctamente. Acto seguido se inicia la ventana de configuracion de openbts, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
+
+$ ./CLI
+
+si no fuciona, dirigirse al directorio
+
+$ cd ~/dev/openbts/apps
+
+y ejecutar
+
+$ ./OpenBTSCLI
+
+Ya aqui se puede realizar todo el procedimiento indicado en el handbook para el registro de suscriptores, las configuraciones del transceiver, entre otros.
+_____________________________________________________________________________________________________________________
+
 Cambios adicionales realizados a la instalación recomendada por el libro de Range Networks:
 
-El registro desde nodemanager funciona y agrega los nuevos celulares a la red para los servicios sipauthserve y smqueue, para asterisk no funciona y por ende se deben agregar los numeros teléfonicos (MSISDN) manualmente como se muestra a continuación:
+El registro desde nodemanager funciona y agrega los nuevos celulares a la red para los servicios sipauthserve y smqueue, para asterisk no esta funcionando (se esta verificando) y por ende se deben agregar los numeros teléfonicos (MSISDN) manualmente como se muestra a continuación:
 
-    se agregan los IMSI junto al MSISDN asignado usando
+hay que editar el archivo /etc/asterisk/extensions.conf, incluyendo la siguiente linea
 
-sudo asterisk -rx "database put IMSI IMSI####### MSISDN"
+# include extensions-custom.conf 
 
-sudo asterisk -rx "database put PHONENUMBER MSISDN IMSI#######"
+acto seguido se crea el archivo 
 
-así para cada numero que sea agregado, luego hay que editar el archivo /etc/asterisk/extensions.conf, incluyendo la siguiente linea
+$ sudo nano /etc/asterisk/extensions-custom.conf
 
-# include extensions-custom.conf
-
-acto seguido se crea el archivo /etc/asterisk/extensions-custom.conf y se pega la siguiente información
+y se pega la siguiente información
 
 [from-openBTS]
-
 exten => _XXXX.,1,Verbose(Dialplan started)
-
 same = n,Set(CALLER_IMSI=${CALLERID(num)})
-
 same = n,Verbose(Get CID from CALLER_IMSI: ${CALLER_IMSI})
-
 same = n,Set(CID=${DB(IMSI/${CALLER_IMSI})})
-
 same = n,Set(CALLERID(num)=${CID})
-
 same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})
-
 same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})
-
 same = n,Dial(SIP/00101100010/${IMSI})
 
-tener presente las X en la segunda linea, las cuales se deben reemplazar por los primeros números de la red que usted haya elegido, y así asterisk sabrá que debe permitir aquellos números que empiecen por este numero, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
+tener presente las X en la segunda linea, las cuales se deben reemplazar por los primeros números de la red que usted haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este numero, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
+
+despues de editar y guardar los archivos mencionados se agregan los IMSI junto al MSISDN asignado usando
+
+$ sudo asterisk -rx "database put IMSI IMSI####### MSISDN"
+$ sudo asterisk -rx "database put PHONENUMBER MSISDN IMSI#######"
+
+Se debe realizar el paso anterior para cada suscriptor, es necesario realizar ambas instrucciones, aunque parezca redundante, ya que asi Asterisk entiende que para cada registro se va a tener entrada y salida de llamadas de manera correcta.
 
 el siguiente paso es verificar que los números se hayan incluido correctamente, usando la instrucción
 
-$sudo asterisk -rx "database show"
+$ sudo asterisk -rx "database show"
 
 luego se guardan los cambios de configuración realizados en asterisk usando
 
-sudo asterisk -rx "dialplan reload"
+$ sudo asterisk -rx "dialplan reload"
 
-Recuerde que cada nuevo numero a aprovisionar debe estar en el listado NodeManager y en asterisk usando los procedimientos adecuados. (no es necesario volver a editar los archivos de asterisk, este procedimiento solamente debe realizarse una vez).
+Recuerde que cada nuevo numero a aprovisionar debe estar en el listado NodeManager y en Asterisk usando los procedimientos adecuados. (no es necesario volver a editar los archivos de asterisk, este procedimiento solamente debe realizarse una vez).
 
 Referencias
 
