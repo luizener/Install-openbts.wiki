@@ -1,8 +1,10 @@
 Welcome to the Install-openbts wiki!
 
-Instalación de openbts 5.0 en Ubuntu 14.04 y la tarjeta USRP B210 de ETTUS
+# Instalación de openbts 5.0 en Ubuntu 14.04 y la tarjeta USRP B210 de ETTUS
 
 Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en el código, pero también cuenta con un “error” respecto a las tarjetas B2x0 de ettus Research, por ende se realizan modificaciones en la instalación de openbts, tal como se mencionan el el siguiente paso a paso.
+
+## 1. Preparacion del sistema operativo
 
 Necesario instalar Ubuntu Desktop 14.04 64 bits en instalación limpia (para este caso se usa Ubuntu GNOME 14.04.4 LTS).
 
@@ -13,6 +15,8 @@ Al iniciar el sistema operativo recién instalado se ejecútan las instrucciones
 $ sudo apt-get update
 
 $ sudo apt-get upgrade
+
+## 2. Instalar el driver UHD y paquetes adicionales 
 
 Instalar los siguientes paquetes adicionales requeridos previamente a la instalación del driver UHD y de openbts
 
@@ -28,7 +32,9 @@ ahí instala todas las dependencias que requiere libboost-all-dev
 
 Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde https://sourceforge.net/p/openbts/mailman/message/35276776/ se recomienda la versión 003.007.003, la cual se descarga e instala
 
-$ wget http://files.ettus.com/binaries/uhd_stable/uhd_003.007.003-release/uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb $ sudo dpkg -i uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb 
+$ wget http://files.ettus.com/binaries/uhd_stable/uhd_003.007.003-release/uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb 
+
+$ sudo dpkg -i uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb 
 
 Así ya se tiene instalada la tarjeta USRP con la versión de UHD correcta, se recomienda conectar a un puerto USB 3.0 y verificar usando los comandos
 
@@ -36,9 +42,10 @@ $ uhd_find_devices
 
 $ uhd_usrp_probe
 
-a partir de aquí se pasa al instructivo indicado en el handbook Getting_Started_with_OpenBTS_Range_Networks.pdf de la pagina 25,
+## 3. Obtencion del codigo fuente
+A partir de aquí se pasa al instructivo indicado en el handbook Getting_Started_with_OpenBTS_Range_Networks.pdf  pagina 25,
 
-instalar git
+Instalar git
 
 $ sudo apt-get install git
 
@@ -54,7 +61,7 @@ Verificar que se vaya a compilar la versión 5.0
 
 $ ./switchto.sh 5.0
 
-el siguiente paso no esta en el handbook, pero se recomienda realizar para garantizar enlaces simbólicos entre los diferentes elementos a instalar, (paso hallado en https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/)
+El siguiente paso no esta en el handbook, pero se recomienda realizar para garantizar enlaces simbólicos entre los diferentes elementos a instalar, (paso hallado en https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/)
 
 $ cd /dev/liba53
 
@@ -72,7 +79,8 @@ $ sudo add-apt-repository ppa:chris-lea/zeromq
 
 $ sudo apt-get update
 
-acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la version correcta para la tarjeta usada, las lineas a modificar son las siguientes
+## 4. Modificaciones necesarias antes de compilar
+Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe intentar instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la version correcta para la tarjeta usada (puede causar errores y abortar el proceso inesperadamente), las lineas a modificar son las siguientes
 
 installIfMissing libzmq5 se reemplaza por installIfMissing libzmq3
 
@@ -80,37 +88,44 @@ se dejan como comentario o se eliminan las siguientes lineas
 
 if [ "$MANUFACTURER" == "Ettus" ]; then
 
-    installIfMissing libuhd-dev 
-
-    installIfMissing libuhd003 
-
+    installIfMissing libuhd-dev
+ 
+    installIfMissing libuhd003
+ 
     installIfMissing uhd-host 
 
 fi
 
-se guarda el archivo sin cambiar el nombre y se procede a ejecutar
+Se guarda el archivo sin cambiar el nombre y se procede a ejecutar con la siguiente instrucción
 
 $ ./build.sh B210
 
 B210 es la tarjeta que se esta configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.
 
+## 5. Instalacion de OpenBTS y servicios asociados
 A continuación se instalan los paquetes *.deb generados en el paso anterior y que se encuentran almacenados en la carpeta
 
 $ cd BUILDS/fecha-de-compilación
+
 $ sudo dpkg -i *.deb
 
 Terminando la instalación de los paquetes pedirá 2 veces confirmación de reemplazo de 2 configuraciones del sistema y ser reemplazados por configuraciones necesarias de openbts, a lo que se responde afirmativamente, (esto con el fin de que asterisk funcione correctamente).
 
 Hasta aquí ya esta instalado openbts, se requiere reiniciar el sistema operativo para que todos los cambios realizados queden asignados correctamente.
 
+
+## 6. Inicializacion de OpenBTS
 Luego de reiniciar, se inician los servicios instalados
 
 $ sudo start sipauthserve
+
 $ sudo start smqueue
+
 $ sudo start asterisk
+
 $ sudo start openbts
 
-Algunos segundos despues se enciende el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo esta configurado correctamente. Acto seguido se inicia la ventana de configuracion de openbts, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
+Algunos segundos despues (con la terjeta USPP conectada al computador) se enciende el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo esta configurado correctamente. Acto seguido se inicia la ventana de configuracion de openbts, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
 
 $ ./CLI
 
@@ -122,16 +137,16 @@ y ejecutar
 
 $ ./OpenBTSCLI
 
-Ya aqui se puede realizar todo el procedimiento indicado en el handbook para el registro de suscriptores, las configuraciones del transceiver, entre otros.
-_____________________________________________________________________________________________________________________
+## 7. Registro de suscriptores a OpenBTS
+Ya aqui se puede realizar todo el procedimiento indicado en el handbook para el registro de suscriptores, las configuraciones del transceiver, entre otros. Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre suscriptores, por lo que se realiza un paso adicional indicado a continuacion.
 
-Cambios adicionales realizados a la instalación recomendada por el libro de Range Networks:
+## 8. Configuracion adicional de Asterisk para esta version
 
-El registro desde nodemanager funciona y agrega los nuevos celulares a la red para los servicios sipauthserve y smqueue, para asterisk no esta funcionando (se esta verificando) y por ende se deben agregar los numeros teléfonicos (MSISDN) manualmente como se muestra a continuación:
+El registro desde Nodemanager funciona y agrega los nuevos celulares a la red para los servicios sipauthserve y smqueue, para asterisk no esta funcionando (se esta verificando) y por ende se deben agregar los numeros teléfonicos (MSISDN) manualmente como se muestra a continuación:
 
 hay que editar el archivo /etc/asterisk/extensions.conf, incluyendo la siguiente linea
 
-# include extensions-custom.conf 
+\# include extensions-custom.conf 
 
 acto seguido se crea el archivo 
 
@@ -140,13 +155,21 @@ $ sudo nano /etc/asterisk/extensions-custom.conf
 y se pega la siguiente información
 
 [from-openBTS]
+
 exten => _XXXX.,1,Verbose(Dialplan started)
+
 same = n,Set(CALLER_IMSI=${CALLERID(num)})
+
 same = n,Verbose(Get CID from CALLER_IMSI: ${CALLER_IMSI})
+
 same = n,Set(CID=${DB(IMSI/${CALLER_IMSI})})
+
 same = n,Set(CALLERID(num)=${CID})
+
 same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})
+
 same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})
+
 same = n,Dial(SIP/00101100010/${IMSI})
 
 tener presente las X en la segunda linea, las cuales se deben reemplazar por los primeros números de la red que usted haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este numero, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
@@ -154,6 +177,7 @@ tener presente las X en la segunda linea, las cuales se deben reemplazar por los
 despues de editar y guardar los archivos mencionados se agregan los IMSI junto al MSISDN asignado usando
 
 $ sudo asterisk -rx "database put IMSI IMSI####### MSISDN"
+
 $ sudo asterisk -rx "database put PHONENUMBER MSISDN IMSI#######"
 
 Se debe realizar el paso anterior para cada suscriptor, es necesario realizar ambas instrucciones, aunque parezca redundante, ya que asi Asterisk entiende que para cada registro se va a tener entrada y salida de llamadas de manera correcta.
@@ -168,7 +192,7 @@ $ sudo asterisk -rx "dialplan reload"
 
 Recuerde que cada nuevo numero a aprovisionar debe estar en el listado NodeManager y en Asterisk usando los procedimientos adecuados. (no es necesario volver a editar los archivos de asterisk, este procedimiento solamente debe realizarse una vez).
 
-Referencias
+# Referencias
 
 https://sourceforge.net/p/openbts/mailman/openbts-discuss/
 
