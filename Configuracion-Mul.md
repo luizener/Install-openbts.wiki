@@ -28,17 +28,19 @@ _$ ./OpenBTSCLI_
 
 Seleccionar los parametros de configuracion para la red deseados, los cuales son previamente seleccionados, sabiendo que para cada torre OpenBTS debe haber parametros identicos y parametros diferentes, segun criterios que se muestran a continuacion:
 
-Los parametros iguales para la red son      
-_GSM.Identity.MCC _     
-_GSM.Identity.MNC _     
+Los parametros iguales para la red son
+
+_GSM.Identity.MCC_     
+_GSM.Identity.MNC_     
 _GSM.Identity.BSIC.NCC_      
 _GSM.CellSelection.NCCsPermitted_     
-_GSM.Identity.ShortName _         
+_GSM.Identity.ShortName_         
 
-Los parametros diferentes se muestran a continuacion
+Los parametros diferentes se muestran a continuacion    
 para la torre 1 se tiene
+
 _GSM.Identity.LAC_    
-_GSM.Identity.CI _    
+_GSM.Identity.CI_    
 _GSM.Identity.BSIC.BCC_       
 _GSM.Radio.C0_    
 
@@ -46,7 +48,7 @@ se va a cambiar la IP de OpenBTS, por la IP asignada al equipo
 
 _> config SIP.Local.IP 10.17.7.176_         
 _> config SIP.Proxy.Registration 10.17.7.176:5064_    
-_> config SIP.Proxy.SMS 10.17.7.176:5062_    
+_> config SIP.Proxy.SMS 10.17.7.176:5063_    
 _> config SIP.Proxy.Speech 10.17.7.176:5060_    
 _> config SIP.Port 5062_    
 
@@ -54,8 +56,8 @@ Es muy importante que los puertos sean correctamente asignados, ya que asi se sa
 
 Como se esta cambiando la IP de conexion , es necesario que Asterisk conozca esta nueva configuracion, editando el archivo sip-custom-context.conf que se encuentra en /etc/asterisk, con la siguente informacion
 
-_[00101100010]\(optionsBTS,CodecBTS\); el dato en llaves es [MCC MNS LAC CI], preconfigurados de cada torre OpenBTS _   
-                host=10.17.7.56   ; IP de la central de servicios     
+_[00101100010]\(optionsBTS,CodecBTS\); el dato en llaves es [MCC MNS LAC CI], preconfigurados de cada torre OpenBTS     
+                host=10.17.7.56   ; IP de la torre a configurar     
                 port=5062         ; siempre debe ser puerto 5062_     
 
 Esta configuracion se repite para cada torre OpenBTS a incluir en la red, solo en la central de servicios
@@ -64,7 +66,7 @@ Los parametros de la torre 2 se muestran a continuacion
 
 _> config SIP.Local.IP 10.17.6.117_     
 _> config SIP.Proxy.Registration 10.17.7.176:5064_     
-_> config SIP.Proxy.SMS 10.17.7.176:5062_     
+_> config SIP.Proxy.SMS 10.17.7.176:5063_     
 _> config SIP.Proxy.Speech 10.17.7.176:5060_     
 _> config SIP.Port 5062_     
 
