@@ -70,3 +70,6 @@ _> config SIP.Proxy.SMS 10.17.7.176:5063_
 _> config SIP.Proxy.Speech 10.17.7.176:5060_     
 _> config SIP.Port 5062_     
 
+
+config GSM.Radio.C0 65 
+config GSM.Identity.BSIC.BCC 3
