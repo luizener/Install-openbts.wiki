@@ -74,6 +74,6 @@ Acto seguido, cada torre debe conocer las torres adyacentes, con el fin de que a
 
 En la interfaz de Cada openbts se agregan los vecinos como se muestra a continuacion
 en la torre 1    
-_> config GSM.Neighbors 10.17.6.117    
+\> config GSM.Neighbors 10.17.6.117    
 y en la torre 2    
-_> config GSM.Neighbors 10.17.7.176    
+\> config GSM.Neighbors 10.17.7.176    
