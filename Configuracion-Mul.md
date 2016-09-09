@@ -54,13 +54,13 @@ _> config SIP.Port 5062_
 
 Es muy importante que los puertos sean correctamente asignados, ya que asi se sabe a que servicio pertenece el trafico generado, de lo contrario se presentara perdida de datos o errores de conectividad.
 
-Como se esta cambiando la IP de conexion , es necesario que Asterisk conozca esta nueva configuracion, editando el archivo sip-custom-context.conf que se encuentra en /etc/asterisk, con la siguente informacion
+Como se esta cambiando la IP de conexion, es necesario que Asterisk conozca esta nueva configuracion, editando el archivo sip-custom-context.conf que se encuentra en /etc/asterisk, con la siguente informacion
 
-_[00101100010]\(optionsBTS,CodecBTS\); el dato en llaves es [MCC MNS LAC CI], preconfigurados de cada torre OpenBTS     
-                host=10.17.7.56   ; IP de la torre a configurar     
+_[00101100010]\(optionsBTS,CodecBTS\); el dato en llaves es [MCC MNC LAC CI], preconfigurados de cada torre OpenBTS     
+                host=10.17.7.176   ; IP de la torre a configurar     
                 port=5062         ; siempre debe ser puerto 5062_     
 
-Esta configuracion se repite para cada torre OpenBTS a incluir en la red, solo en la central de servicios
+Esta configuracion se repite para cada torre OpenBTS a incluir en la red.
 
 Los parametros de la torre 2 se muestran a continuacion
 
@@ -70,6 +70,10 @@ _> config SIP.Proxy.SMS 10.17.7.176:5063_
 _> config SIP.Proxy.Speech 10.17.7.176:5060_     
 _> config SIP.Port 5062_     
 
+Acto seguido, cada torre debe conocer las torres adyacentes, con el fin de que automaticamente un elefono que se encuentra en la red pase de la cobertura de una torre a la otra (haya handover)
 
-config GSM.Radio.C0 65 
-config GSM.Identity.BSIC.BCC 3
+En la interfaz de Cada openbts se agregan los vecinos como se muestra a continuacion
+en la torre 1    
+_> config GSM.Neighbors 10.17.6.117    
+y en la torre 2    
+_> config GSM.Neighbors 10.17.7.176    
