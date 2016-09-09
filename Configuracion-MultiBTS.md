@@ -1,4 +1,4 @@
-# Instalacion de varios modulos OpenBTS, como un sistema MultiBTS
+# ***Instalacion de varios modulos OpenBTS, como un sistema MultiBTS***
 
 El sistema OpenBTS funciona en un entorno de laboratorio, debido al corto alcance que se logre a traves de las antenas instaladas, pero en un entorno real es necesario tener una mayor cobertura de la red, la forma de hacerlo es interconectando varios sistemas, configurados a una sola central de servicios (entiendase central de servicio como el conjunto de servicios de registro de usuarios sipauthserve, servicio de mensajeria smqueue y servicio de llamadas Asterisk) que va a manejar toda la informacion que generen las torres, teniendo un solo punto de control y mayor cobertura de acceso a la red. En las torres no es necesario tener instalado los servicios de llamada, mensajes y registro, debido a que estos procesos los va a llevar a cabo la central de servicios. Si se instalo OpenBTS tal y como se explico en el apartado anterior, solamente es necesario ejecutar las siguientes instrucciones:
 
