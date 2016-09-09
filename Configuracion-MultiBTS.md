@@ -77,3 +77,12 @@ en la torre 1
 \> config GSM.Neighbors 10.17.6.117    
 y en la torre 2    
 \> config GSM.Neighbors 10.17.7.176    
+
+Se verifica que las torres adyacentes esten configuradas usando el comando    
+\> neighbors    
+
+En una llamada se verifica a traves de que torre se esta llamando, al usar el comando
+
+\> chans -l
+
+# ----
