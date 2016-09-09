@@ -1,1 +1,1 @@
-Welcome to the Install-openbts wiki!
+## Guia basica de configuracion de OpenBTS en singlenode y multinode Multibts
