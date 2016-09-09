@@ -121,7 +121,7 @@ Ya aqui se puede realizar todo el procedimiento indicado en el handbook para el 
 
 buscar la red celular en cada celular que se desea registrar 
 
-en OpenBTS digitar la siguiente instruccion para concer el numero IMSI de la simcard a registrar    
+en OpenBTS digitar la siguiente instruccion para conocer el numero IMSI de la simcard a registrar    
 
 \> tmsis     
 
@@ -131,7 +131,7 @@ $ cd ~/dev/Nodemanager
 $ ./nmcli.py sipauthserve subscribers create "name" IMSI#### phonenumber
 
 Para revisar los numeros de abonado agregados a la base de datos se usa     
-$ nmcli.py sipauthserve subscribers read    
+$ ./nmcli.py sipauthserve subscribers read    
 
 Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre suscriptores, por lo que se realiza un paso adicional indicado a continuacion.    
 
