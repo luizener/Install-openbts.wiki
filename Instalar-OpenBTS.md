@@ -21,11 +21,11 @@ Instalar los siguientes paquetes adicionales requeridos previamente a la instala
 $ sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf      
 $ sudo apt-get install libboost-all-dev      
 
-Esta ultima en ocasiones presenta problemas de dependencias, las cuales se corrigen generalmente usando el comando
+Esta ultima en ocasiones presenta problemas de dependencias, las cuales se corrigen usando el comando
 
 $ sudo apt-get -f install    
 
-Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde https://sourceforge.net/p/openbts/mailman/message/35276776/ se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la version UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y x686 para arquitectura de 32 bits.
+Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde https://sourceforge.net/p/openbts/mailman/message/35276776/ se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la version UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
 
 $ wget http://files.ettus.com/binaries/uhd_stable/uhd_003.007.003-release/uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb        
 $ sudo dpkg -i uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb       
@@ -54,7 +54,7 @@ $ ./switchto.sh 5.0
 
 El siguiente paso no esta en el handbook, pero se recomienda realizar para garantizar enlaces simbólicos entre los diferentes elementos a instalar, (paso hallado en https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/)
 
-$ cd /dev/liba53     
+$ cd /liba53     
 $ sudo make install      
 $ sudo ldconfig       
 $ cd ..     
@@ -104,7 +104,7 @@ $ sudo start smqueue
 $ sudo start asterisk    
 $ sudo start openbts    
 
-Algunos segundos despues (con la tarjeta USRP conectada al computador) se enciende automaticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo esta configurado correctamente. Acto seguido se inicia la interfaz de configuracion de OpenBTS, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
+Algunos segundos despues (con la tarjeta USRP conectada al computador) se activa automaticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo esta configurado correctamente. Acto seguido se inicia la interfaz de configuracion de OpenBTS, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
 
 $ ./CLI
 
@@ -119,16 +119,14 @@ $ ./OpenBTSCLI
 ## 7. Registro de suscriptores a OpenBTS    
 Ya aqui se puede realizar todo el procedimiento indicado en el handbook para el registro de suscriptores, las configuraciones del transceiver, entre otros. 
 
-buscar la red celular en cada celular que se desea registrar 
-
-en OpenBTS digitar la siguiente instruccion para conocer el numero IMSI de la simcard a registrar    
+buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instruccion para conocer el numero IMSI de la simcard a registrar    
 
 \> tmsis     
 
-con este dato se procede a registrar el numero deseado (phonenumber)
+con este dato se procede a registrar el numero de abonado deseado (MSIDSN)
  
 $ cd ~/dev/Nodemanager     
-$ ./nmcli.py sipauthserve subscribers create "name" IMSI#### phonenumber
+$ ./nmcli.py sipauthserve subscribers create "name" IMSI#### MSIDSN
 
 Para revisar los numeros de abonado agregados a la base de datos se usa     
 $ ./nmcli.py sipauthserve subscribers read    
@@ -140,7 +138,7 @@ Es necesario, para que asterisk detecte los abonados agregados a sipauthserve a 
 
 $ sudo nano /etc/odbcinst.ini
 
-cambiando la ruta del archivo libsqlite3odbc.so, a la ruta en que se tenga almacenado el archivo en el sistema.
+cambiando la ruta del archivo libsqlite3odbc.so, a la ruta en que se tenga almacenado en el sistema.
 
 ## 9. Por si el paso anterior no funciona adecuadamente     
 Si el paso anterior no funciona adecuadamente, se deben agregar los numeros teléfonicos (MSISDN) manualmente editando el archivo /etc/asterisk/extensions.conf, incluyendo la siguiente linea
@@ -163,7 +161,7 @@ same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})
 same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})      
 same = n,Dial(SIP/00101100010/${IMSI})     
 
-tener presente las X en la segunda linea, las cuales se deben reemplazar por los primeros números de la red que usted haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este numero, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
+tener presente las X en la segunda linea, las cuales se deben reemplazar por los primeros números que se haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este numero, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
 
 despues de editar y guardar los archivos mencionados se agregan los IMSI junto al MSISDN asignado usando
 
@@ -172,11 +170,11 @@ $ sudo asterisk -rx "database put PHONENUMBER MSISDN IMSI#######"
 
 Se debe realizar el paso anterior para cada suscriptor, es necesario realizar ambas instrucciones, aunque parezca redundante, ya que asi Asterisk entiende que para cada registro se va a tener entrada y salida de llamadas de manera correcta.
 
-el siguiente paso es verificar que los números se hayan incluido correctamente, usando la instrucción
+El siguiente paso es verificar que los números se hayan incluido correctamente, usando la instrucción
 
 $ sudo asterisk -rx "database show"    
 
-luego se guardan los cambios de configuración realizados en asterisk usando
+Luego se guardan los cambios de configuración realizados en asterisk usando
 
 $ sudo asterisk -rx "dialplan reload"    
 
