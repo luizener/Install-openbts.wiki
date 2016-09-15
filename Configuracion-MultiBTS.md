@@ -83,6 +83,19 @@ Se verifica que las torres adyacentes esten configuradas usando el comando
 
 En una llamada se verifica a traves de que torre se esta llamando, al usar el comando
 
-\> chans -l
+\> chans -l    
+
+El comando anterior tambien indica si el telefono esta al alcance de la torre, el RSSI, la ganancia en dB, si hay otras torres en cobertura al telefono, el sistema automaticamente transfiere la informacion de conexion hacia la torre que mejor cobertura de en el instante dado al telefono, (de acuerdo a los parametros mencionados anteriormente) es en ese momento, en que el telefono deja de ser aprovisionado por una torre y empieza a intrcambiar dos con otra torre, que hay handver.
+
+Cabe mencionar que la verificacion de aprovisionamiento de cada torre BTS se hace aproximadamente cada 0.6 segundos, mientras que el tiempo (en segundos) entre una torre BTS y otra para handover puede ser configurado usando el comando
+
+\> GSM.Handover.FailureHoldoff    
+
+OpenBTS presenta otros valores preestablecidos para la configuracion de Handover, pero advierte al intentar cambiar un valor que solamente se haga para una red establecida y que requiera de configuraciones particulares.
+
+
+## Problemas de conexion al hacer Handover    
+
+Se encontro que la conexion de handover funciona con las configuraciones realizadas para cada torre BTS incluida en la topologia (pruebas de laboratorio), pero presenta inconsistencias al momento de realizar el cambio de torre ya que en algunos casos una torre no deja de aprovisionar los telefonos no importa que tan lejos de ella se encuentre y asi se este cerca de la ortra torre, para ello es necesario comenzar a cambiar los valores por defecto de cada configuracion de handover, adicionalmente en algunos casos, aunque aparece el handover exitoso, se pierde la comunicacion torre-telefono (no hay intercambio de voz)
 
 # ----
