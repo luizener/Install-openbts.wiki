@@ -1,15 +1,13 @@
 ## 
 # Instalación de openbts 5.0 en Ubuntu 14.04 y la tarjeta USRP B210 de ETTUS
 
-Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en el código, pero también cuenta con un “error” respecto a las tarjetas B2x0 de ettus Research, por ende se realizan modificaciones en la instalación de openbts, tal como se mencionan el el siguiente paso a paso.
+Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en el código, pero también cuenta con un “error” respecto a las tarjetas B2x0 de ettus Research, por ende se realizan modificaciones en la instalación de openbts, tal como se mencionan el la siguiente guia.
 
 ## 1. Preparacion del sistema operativo
 
-Necesario instalar Ubuntu Desktop 14.04 64 bits en instalación limpia (para este caso se usa Ubuntu GNOME 14.04.4 LTS).
+Necesario instalar Ubuntu Desktop 14.04 en instalación limpia (para este caso se usa Ubuntu GNOME 14.04.4 LTS 64 bits).
 
-Luego se procede a actualizar paquetes y repositorios, con el fin de tener los paquetes necesarios actualizados, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicializacion de aplicaciones de openbts requiere upstart).
-
-Al iniciar el sistema operativo recién instalado se ejecútan las instrucciones
+Luego se procede a actualizar paquetes y repositorios, con el fin de tener el sistema actualizado, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicializacion de aplicaciones de openbts requiere upstart), al iniciar el sistema operativo recién instalado se ejecútan las instrucciones
 
 $ sudo apt-get update     
 $ sudo apt-get upgrade     
@@ -36,13 +34,14 @@ $ uhd_find_devices
 $ uhd_usrp_probe     
 
 ## 3. Obtencion del codigo fuente
+
 A partir de aquí se pasa al instructivo indicado en el handbook Getting_Started_with_OpenBTS_Range_Networks.pdf  pagina 25,
 
 Instalar git
 
 $ sudo apt-get install git
 
-obtener la carpeta fuente y el código, preferiblemente en una carpeta de fácil acceso
+Obtener la carpeta fuente y el código, preferiblemente en una carpeta de fácil acceso
 
 $ git clone https://github.com/RangeNetworks/dev.git     
 $ cd dev          
@@ -59,13 +58,14 @@ $ sudo make install
 $ sudo ldconfig       
 $ cd ..     
 
-luego se incluye el repositorio encargado de que funcione correctamente smqueue
+Luego se incluye el repositorio encargado de que funcione correctamente smqueue
 
 $ sudo apt-get install software-properties-common python-software-properties      
 $ sudo add-apt-repository ppa:chris-lea/zeromq     
 $ sudo apt-get update     
 
 ## 4. Modificaciones necesarias antes de compilar
+
 Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe intentar instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la version correcta para la tarjeta usada (puede causar errores y abortar el proceso inesperadamente), las lineas a modificar son las siguientes
 
 installIfMissing libzmq5 se reemplaza por installIfMissing libzmq3
@@ -85,6 +85,7 @@ $ ./build.sh B210
 B210 es la tarjeta que se esta configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.
 
 ## 5. Instalacion de OpenBTS y servicios asociados
+
 A continuación se instalan los paquetes *.deb generados en el paso anterior y que se encuentran almacenados en la carpeta
 
 $ cd BUILDS/fecha-de-compilación
@@ -95,8 +96,8 @@ Terminando la instalación de los paquetes pedirá 2 veces confirmación de reem
 
 Hasta aquí ya esta instalado openbts, se requiere reiniciar el sistema operativo para que todos los cambios realizados queden asignados correctamente.
 
-
 ## 6. Inicializacion de OpenBTS
+
 Luego de reiniciar, se inician los servicios instalados
 
 $ sudo start sipauthserve    
