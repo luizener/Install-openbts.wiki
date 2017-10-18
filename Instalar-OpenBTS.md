@@ -9,7 +9,7 @@ Necesario instalar Ubuntu Desktop 14.04 en instalación limpia (para este caso s
 
 Luego se procede a actualizar paquetes y repositorios, con el fin de tener el sistema actualizado, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicializacion de aplicaciones de openbts requiere upstart), al iniciar el sistema operativo recién instalado se ejecútan las instrucciones
 
-$ sudo apt-get update     
+`$ sudo apt-get update `    
 $ sudo apt-get upgrade     
 
 ## 2. Instalar el driver UHD y paquetes adicionales 
