@@ -78,7 +78,21 @@ if [ "$MANUFACTURER" == "Ettus" ]; then
     installIfMissing uhd-host      
 fi     
 
-Se guarda el archivo sin cambiar el nombre y se procede a ejecutar con la siguiente instrucción
+Se guarda el archivo sin cambiar el nombre.
+
+Luego se accede a la carpeta libcoredumper
+$cd libcoredumper
+y se edita tambien el archivo build.sh, buscando la linea en la que esta el enlace de descarga y se reemplaza por
+
+sayAndDo wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/google-coredumper/coredumper-$VERSION.tar.gz
+
+se guarda el archivo
+
+luego
+
+$ cd ..
+
+en seguida se ejecuta la instruccion
 
 $ ./build.sh B210
 
