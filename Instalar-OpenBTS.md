@@ -1,13 +1,14 @@
 ## 
 # Instalación de openbts 5.0 en Ubuntu 14.04 y la tarjeta USRP B210 de ETTUS
 
-Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en el código, pero requiere configuraciones adicionales respecto a las tarjetas B2x0 de ettus Research en Ubuntu 14.04, por ende se realizan modificaciones en la instalación de openbts, tal como se mencionan el la siguiente guia.
+Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en el código, pero requiere configuraciones adicionales respecto a las tarjetas B2x0 de ettus Research en Ubuntu 14.04, por ende se realizan modificaciones en la instalación de openbts, tal como se mencionan en la siguiente guía.
 
-## 1. Preparacion del sistema operativo
+## 1. Preparación del sistema operativo
 
 Necesario instalar Ubuntu Desktop 14.04 en instalación limpia (para este caso se usa Ubuntu GNOME 14.04.4 LTS 64 bits).
 
-Luego se procede a actualizar paquetes y repositorios, con el fin de tener el sistema actualizado, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicializacion de aplicaciones de openbts requiere upstart), al iniciar el sistema operativo recién instalado se ejecútan las instrucciones
+Luego se procede a actualizar paquetes y repositorios, con el fin de tener el sistema actualizado, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicialización de aplicaciones de openbts requiere upstart), al iniciar el sistema operativo recién instalado se ejecutan las instrucciones
+
 
 `sudo apt-get update `    
 `sudo apt-get upgrade`     
@@ -19,11 +20,11 @@ Instalar los siguientes paquetes adicionales requeridos previamente a la instala
 `sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf`      
 `sudo apt-get install libboost-all-dev`      
 
-Esta ultima en ocasiones presenta problemas de dependencias, las cuales se corrigen usando el comando
+Esta última en ocasiones presenta problemas de dependencias, las cuales se corrigen usando el comando
 
 `sudo apt-get -f install`    
 
-Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde https://sourceforge.net/p/openbts/mailman/message/35276776/ se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la version UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
+Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde https://sourceforge.net/p/openbts/mailman/message/35276776/ se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la versión UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
 
 $ wget http://files.ettus.com/binaries/uhd_stable/uhd_003.007.003-release/uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb        
 $ sudo dpkg -i uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb       
@@ -33,9 +34,9 @@ Así ya se tiene instalada la tarjeta USRP con la versión de UHD correcta, se r
 $ uhd_find_devices      
 $ uhd_usrp_probe     
 
-## 3. Obtencion del codigo fuente
+## 3. Obtención del código fuente
 
-A partir de aquí se pasa al instructivo indicado en el handbook Getting_Started_with_OpenBTS_Range_Networks.pdf  pagina 25,
+A partir de aquí se pasa al instructivo indicado en el handbook Getting_Started_with_OpenBTS_Range_Networks.pdf  página 25,
 
 Instalar git
 
@@ -51,7 +52,7 @@ Verificar que se vaya a compilar la versión 5.0
 
 $ ./switchto.sh 5.0
 
-El siguiente paso no esta en el handbook, pero se recomienda realizar para garantizar enlaces simbólicos entre los diferentes elementos a instalar, (paso hallado en https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/)
+El siguiente paso no está en el handbook, pero se recomienda realizar para garantizar enlaces simbólicos entre los diferentes elementos a instalar, (paso hallado en https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/)
 
 $ cd /liba53     
 $ sudo make install      
@@ -66,7 +67,7 @@ $ sudo apt-get update
 
 ## 4. Modificaciones necesarias antes de compilar
 
-Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe intentar instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la version correcta para la tarjeta usada (puede causar errores y abortar el proceso inesperadamente), las lineas a modificar son las siguientes
+Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe intentar instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la versión correcta para la tarjeta usada (puede causar errores y abortar el proceso inesperadamente), las líneas a modificar son las siguientes
 
 installIfMissing libzmq5 se reemplaza por installIfMissing libzmq3
 
@@ -84,7 +85,7 @@ Luego se accede a la carpeta libcoredumper
 
 $cd libcoredumper
 
-y se edita tambien el archivo build.sh, buscando la linea en la que esta el enlace de descarga y se reemplaza por este:
+y se edita también el archivo build.sh, buscando la línea en la que está el enlace de descarga y se reemplaza por este:
 
 sayAndDo wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/google-coredumper/coredumper-$VERSION.tar.gz
 
@@ -94,11 +95,14 @@ luego
 
 $ cd ..
 
-en seguida se ejecuta la instruccion
+en seguida se ejecuta la instrucción
 
 $ ./build.sh B210
 
-B210 es la tarjeta que se esta configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.
+
+B210 es la tarjeta que se está configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.
+
+
 
 ## 5. Instalacion de OpenBTS y servicios asociados
 
@@ -121,11 +125,11 @@ $ sudo start smqueue
 $ sudo start asterisk    
 $ sudo start openbts    
 
-Algunos segundos despues (con la tarjeta USRP conectada al computador) se activa automaticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo esta configurado correctamente. Acto seguido se inicia la interfaz de configuracion de OpenBTS, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
+Algunos segundos después (con la tarjeta USRP conectada al computador) se activa automáticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo está configurado correctamente. Acto seguido se inicia la interfaz de configuración de OpenBTS, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
 
 $ ./CLI
 
-si no fuciona, dirigirse al directorio
+si no funciona, dirigirse al directorio
 
 $ cd ~/dev/openbts/apps
 
@@ -134,31 +138,33 @@ y ejecutar
 $ ./OpenBTSCLI
 
 ## 7. Registro de suscriptores a OpenBTS    
-Ya aqui se puede realizar todo el procedimiento indicado en el handbook para el registro de suscriptores, las configuraciones del transceiver, entre otros. 
+Ya aquí se puede realizar todo el procedimiento indicado en el handbook para el registro de suscriptores, las configuraciones del transceiver, entre otros. 
 
-buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instruccion para conocer el numero IMSI de la simcard a registrar    
+buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instrucción para conocer el número IMSI de la simcard a registrar   
 
 \> tmsis     
 
-con este dato se procede a registrar el numero de abonado deseado (MSIDSN)
+con este dato se procede a registrar el número de abonado deseado (MSIDSN)
  
 $ cd ~/dev/Nodemanager     
 $ ./nmcli.py sipauthserve subscribers create "name" IMSI#### MSIDSN
 
-Para revisar los numeros de abonado agregados a la base de datos se usa     
+Para revisar los números de abonado agregados a la base de datos se usa     
 $ ./nmcli.py sipauthserve subscribers read    
 
-Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre suscriptores, por lo que se realiza un paso adicional indicado a continuacion.    
+Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre suscriptores, por lo que se realiza un paso adicional indicado a continuación.    
 
-## 8. Configuracion adicional de Asterisk para esta version    
-Es necesario, para que asterisk detecte los abonados agregados a sipauthserve a traves de Nodemanager, modificar el siguiente archivo, debido a que no encuentra las rutas de lectura adecuados y genera un error al marcar un numero de suscriptor.
+## 8. Configuración adicional de Asterisk para esta versión    
+Es necesario, para que asterisk detecte los abonados agregados a sipauthserve a través de Nodemanager, modificar el siguiente archivo, debido a que no encuentra las rutas de lectura adecuados y genera un error al marcar un numero de suscriptor.
+
 
 $ sudo nano /etc/odbcinst.ini
 
 cambiando la ruta del archivo libsqlite3odbc.so, a la ruta en que se tenga almacenado en el sistema.
 
 ## 9. Por si el paso anterior no funciona adecuadamente     
-Si el paso anterior no funciona adecuadamente, se deben agregar los numeros teléfonicos (MSISDN) manualmente editando el archivo /etc/asterisk/extensions.conf, incluyendo la siguiente linea
+Si el paso anterior no funciona adecuadamente, se deben agregar los números telefónicos (MSISDN) manualmente editando el archivo /etc/asterisk/extensions.conf, incluyendo la siguiente línea
+
 
 \# include extensions-custom.conf 
 
@@ -178,7 +184,7 @@ same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})
 same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})      
 same = n,Dial(SIP/00101100010/${IMSI})     
 
-tener presente las X en la segunda linea, las cuales se deben reemplazar por los primeros números que se haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este numero, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
+tener presente las X en la segunda línea, las cuales se deben reemplazar por los primeros números que se haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este número, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
 
 despues de editar y guardar los archivos mencionados se agregan los IMSI junto al MSISDN asignado usando
 
@@ -195,7 +201,7 @@ Luego se guardan los cambios de configuración realizados en asterisk usando
 
 $ sudo asterisk -rx "dialplan reload"    
 
-Recuerde que cada nuevo numero a aprovisionar debe estar en el listado NodeManager y en Asterisk usando los procedimientos adecuados. (no es necesario volver a editar los archivos de asterisk, este procedimiento solamente debe realizarse una vez).
+Recuerde que cada nuevo número a aprovisionar debe estar en el listado NodeManager y en Asterisk usando los procedimientos adecuados. (No es necesario volver a editar los archivos de asterisk, este procedimiento solamente debe realizarse una vez).
 
 # Referencias
 
