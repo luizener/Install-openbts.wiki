@@ -9,19 +9,19 @@ Necesario instalar Ubuntu Desktop 14.04 en instalación limpia (para este caso s
 
 Luego se procede a actualizar paquetes y repositorios, con el fin de tener el sistema actualizado, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicializacion de aplicaciones de openbts requiere upstart), al iniciar el sistema operativo recién instalado se ejecútan las instrucciones
 
-`$ sudo apt-get update `    
-$ sudo apt-get upgrade     
+`sudo apt-get update `    
+`sudo apt-get upgrade`     
 
 ## 2. Instalar el driver UHD y paquetes adicionales 
 
 Instalar los siguientes paquetes adicionales requeridos previamente a la instalación del driver UHD y de openbts
 
-$ sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf      
-$ sudo apt-get install libboost-all-dev      
+`sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf`      
+`sudo apt-get install libboost-all-dev`      
 
 Esta ultima en ocasiones presenta problemas de dependencias, las cuales se corrigen usando el comando
 
-$ sudo apt-get -f install    
+`sudo apt-get -f install`    
 
 Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde https://sourceforge.net/p/openbts/mailman/message/35276776/ se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la version UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
 
