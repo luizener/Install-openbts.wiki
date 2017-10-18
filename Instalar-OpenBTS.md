@@ -1,7 +1,7 @@
 ## 
 # Instalación de openbts 5.0 en Ubuntu 14.04 y la tarjeta USRP B210 de ETTUS
 
-Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en el código, pero también cuenta con un “error” respecto a las tarjetas B2x0 de ettus Research, por ende se realizan modificaciones en la instalación de openbts, tal como se mencionan el la siguiente guia.
+Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en el código, pero requiere configuraciones adicionales respecto a las tarjetas B2x0 de ettus Research en Ubuntu 14.04, por ende se realizan modificaciones en la instalación de openbts, tal como se mencionan el la siguiente guia.
 
 ## 1. Preparacion del sistema operativo
 
@@ -84,7 +84,7 @@ Luego se accede a la carpeta libcoredumper
 
 $cd libcoredumper
 
-y se edita tambien el archivo build.sh, buscando la linea en la que esta el enlace de descarga y se reemplaza por
+y se edita tambien el archivo build.sh, buscando la linea en la que esta el enlace de descarga y se reemplaza por este:
 
 sayAndDo wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/google-coredumper/coredumper-$VERSION.tar.gz
 
