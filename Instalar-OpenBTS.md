@@ -209,5 +209,5 @@ https://sourceforge.net/p/openbts/mailman/openbts-discuss/
 
 https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/
 
-![Esquematico](/home/openbts/pictures/Screenshot from 2017-10-18 20-11-38.png)
+![Esquematico](https://ibb.co/ntyhrR)
 
