@@ -104,9 +104,9 @@ Ya dentro de la carpeta, se va a obtener el código fuente de OpenBTS, ejecutar 
 
 `./clone.sh`
 
-#### importante, hasta aquí se ha descargado todos los elementos necesarios para compilar, se debe verificar que no haya ocurrido ningún error, si algo ocurrió favor identificar y buscar en el mailing list la causa y solución.
-
 `./switchto.sh 5.0`
+
+#### importante, hasta aquí se ha descargado todos los elementos necesarios para compilar, se debe verificar que no haya ocurrido ningún error, si algo ocurrió favor identificar y buscar en el mailing list la causa y solución.
 
 En la misma terminal, y con la finalidad de garantizar funcionalidad entre todos los elementos, ejecutar
 
@@ -135,6 +135,23 @@ salir de la carpeta
 y proceder a compilar todo el proyecto, este procedimiento es demorado y depende de las características técnicas del equipo usado (hardware) y de la conexión a internet.
 
 `./build.sh B210`
+
+## 5. Instalación de OpenBTS y servicios adicionales  
+
+Ya se tienen todos los elementos necesarios para instalar OpenBTS en el equipo, solamente se deben instalar los paquetes compilados en el numeral anterior, de la siguiente manera:
+
+En la misma terminal, buscar la carpeta BUILDS y dentro de ella ubicar la carpeta generada con todos los paquetes a instalar, el nombre de la carpeta es la fecha y hora de compilación.  
+`cd BUILDS`  
+`ls`    
+y se ingresa a dicha carpeta indicando el nombre desde la terminal   
+`cd "nombre de carpeta"`  
+En esta ubicación se encuentran los archivos .deb a instalar, solamente se debe ejecutar desde la terminal    
+`sudo dpkg -i *.deb`  
+esperar y luego, si no aparecen errores, estara OpenBTS correctamente instalado.  
+
+## 6. Configuración de los parametros de la red OpenBTS
+
+###### GNU/LINUX
 
 
 
