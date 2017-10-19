@@ -153,6 +153,6 @@ esperar y luego, si no aparecen errores, estara OpenBTS correctamente instalado.
 
 ###### GNU/LINUX
 
-
+///// https://github.com/nadiia-kotelnikova/openbts_systemd_scripts
 
  
