@@ -56,9 +56,7 @@ Esperar que termine el procedimiento, si se presenta algún error verificar la c
 
 * instalar paquetes necesarios, este procedimiento se demora mientras descarga e instala cada paquete
 
-`sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf`
-
-`sudo apt-get install libboost-all-dev`
+`sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf libboost-all-dev ntpdate`
 
 Esperar que termine el procedimiento, si se presenta algún error verificar la conexión a internet y ejecutar nuevamente.
 
@@ -104,7 +102,7 @@ Ya dentro de la carpeta, se va a obtener el código fuente de OpenBTS, ejecutar 
 
 `./clone.sh`
 
-`./switchto.sh 5.0`
+`./switchto.sh master`
 
 #### importante, hasta aquí se ha descargado todos los elementos necesarios para compilar, se debe verificar que no haya ocurrido ningún error, si algo ocurrió favor identificar y buscar en el mailing list la causa y solución.
 
@@ -118,23 +116,11 @@ En la misma terminal, y con la finalidad de garantizar funcionalidad entre todos
 
 `cd ..`
 
-* entrar en la carpeta /libcoredumper y modificar el archivo build.sh
-
-`cd libcoredumper`
-
-`gedit build.sh`
-
-reemplazar la línea 28, por el siguiente texto
-
-`	sayAndDo wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/google-coredumper/coredumper-$VERSION.tar.gz`
-
-salir de la carpeta
-
-`cd ..`
-
 y proceder a compilar todo el proyecto, este procedimiento es demorado y depende de las características técnicas del equipo usado (hardware) y de la conexión a internet.
 
 `./build.sh B210`
+
+B210 es la referencia de la tarjeta USRP que se va a usar  
 
 ## 5. Instalación de OpenBTS y servicios adicionales  
 
