@@ -159,13 +159,19 @@ a continuiacion, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta o
 
 `cd /home/buntu/documents/OpenBTS/openbts_systemd_scripts/`  
 
-`.\openbts-start.sh` 
-
-
-
+`./openbts-start.sh` 
 
  
-## 7. Configuración de los parametros de la red OpenBTS
+## 7. Ejecutar OpenBTS
+
+Ubicarse en la ruta 
+
+`cd /home/buntu/documents/OpenBTS/dev/openbts/apps/`
+
+y ejecutar
+
+`./OpenBTSCLI`
+
 
 
  
