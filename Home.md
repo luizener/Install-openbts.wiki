@@ -1,6 +1,8 @@
 Aquí encuentras toda la información necesaria para instalar y configurar OpenBTS. 
 
 
-[Instalación de OpenBTS](https://github.com/luizener/Install-openbts/wiki/Instalar-OpenBTS)
+[Instalación de OpenBTS en ubuntu 14.04](https://github.com/luizener/Install-openbts/wiki/Instalar-OpenBTS-en-Ubuntu-14.04)
+
+[Instalación de OpenBTS en ubuntu 16.04 GNURadio](https://github.com/luizener/Install-openbts/wiki/Instalar-OpenBTS-en-Ubuntu-16.04-GNURadio)
 
 [Configuración MultiBTS](https://github.com/luizener/Install-openbts/wiki/Configuracion-MultiBTS)
