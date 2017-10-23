@@ -135,10 +135,37 @@ En esta ubicación se encuentran los archivos .deb a instalar, solamente se debe
 `sudo dpkg -i *.deb`  
 esperar y luego, si no aparecen errores, estara OpenBTS correctamente instalado.  
 
-## 6. Configuración de los parametros de la red OpenBTS
 
-###### GNU/LINUX
+## 6. Inicialización de los servicios
 
-///// https://github.com/nadiia-kotelnikova/openbts_systemd_scripts
+Para inicializar los servicios Asterisk, SIPAuthserve, SMQeue y OpenBTS es necesario:
+
+* Clonar el suguiente repositorio dentro de la carpeta creada de OpenBTS
+
+`git clone https://github.com/nadiia-kotelnikova/openbts_systemd_scripts.git`  
+
+entrar a la carpeta recien descargada y acceder a la carpeta systemctl
+
+`cd openbts_systemd_scripts/systemctl`
+
+copiar todos los archivos de que se encuentran dentro de la carpeta en /etc/systemd/system/
+
+`sudo cp * /etc/systemd/system/`  
+`cd ..`  
+
+Recuerde reiniciar el sistema en este punto para que todas las configuraciones queden correctamente agregadas.
+
+a continuiacion, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta openbts_systemd_scripts  ejecutar el script 
+
+`cd /home/buntu/documents/OpenBTS/openbts_systemd_scripts/`  
+
+`.\openbts-start.sh` 
+
+
+
+
+ 
+## 7. Configuración de los parametros de la red OpenBTS
+
 
  
