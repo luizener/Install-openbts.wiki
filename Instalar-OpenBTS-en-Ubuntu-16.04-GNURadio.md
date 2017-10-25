@@ -120,7 +120,7 @@ y proceder a compilar todo el proyecto, este procedimiento es demorado y depende
 
 `./build.sh B210`
 
-B210 es la referencia de la tarjeta USRP que se va a usar  
+**B210** es la referencia de la tarjeta USRP que se va a usar  
 
 ## 5. Instalación de OpenBTS y servicios adicionales  
 
@@ -166,7 +166,7 @@ a continuiacion, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta o
 
 Ubicarse en la ruta 
 
-`cd /home/buntu/documents/OpenBTS/dev/openbts/apps/`
+`cd /home/ubuntu/documents/OpenBTS/dev/openbts/apps/`
 
 y ejecutar
 
