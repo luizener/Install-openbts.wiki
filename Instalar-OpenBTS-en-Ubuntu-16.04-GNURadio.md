@@ -155,7 +155,7 @@ copiar todos los archivos de que se encuentran dentro de la carpeta en /etc/syst
 
 Recuerde reiniciar el sistema en este punto para que todas las configuraciones queden correctamente agregadas.
 
-a continuiacion, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta openbts_systemd_scripts  ejecutar el script 
+a continuación, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta openbts_systemd_scripts  ejecutar el script 
 
 `cd /home/buntu/documents/OpenBTS/openbts_systemd_scripts/`  
 
