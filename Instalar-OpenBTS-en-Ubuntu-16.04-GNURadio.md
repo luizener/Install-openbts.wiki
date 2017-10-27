@@ -50,8 +50,6 @@ Adicionalmente SMQueue se usa para que un nuevo dispositivo se pueda conectar a 
 
 `sudo apt-get update `
 
-`sudo apt-get upgrade`
-
 Esperar que termine el procedimiento, si se presenta algún error verificar la conexión a internet y ejecutar nuevamente.
 
 * instalar paquetes necesarios, este procedimiento se demora mientras descarga e instala cada paquete
