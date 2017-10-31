@@ -2,6 +2,6 @@ Aquí encuentras toda la información necesaria para instalar y configurar OpenB
 
 * [Instalacion de Virtualbox](https://github.com/luizener/Install-openbts/wiki/instalaci%C3%B3n-de-Virtualbox)   
 * [Instalación de OpenBTS en ubuntu 14.04 VirtualBOX](https://github.com/luizener/Install-openbts/wiki/Instalar-OpenBTS-en-Ubuntu-14.04)  
-* [Instalación de OpenBTS en ubuntu 16.04 GNURadio](https://github.com/luizener/Install-openbts/wiki/Instalar-OpenBTS-en-Ubuntu-16.04-GNURadio)  
+* [Instalación de OpenBTS en ubuntu 16.04 GNURadio Live USB](https://github.com/luizener/Install-openbts/wiki/Instalar-OpenBTS-en-Ubuntu-16.04-GNURadio)  
 * [Configuración MultiBTS](https://github.com/luizener/Install-openbts/wiki/Configuracion-MultiBTS)  
 * [Pruebas en el espectro de señal](https://github.com/luizener/Install-openbts/wiki/PRUEBAS-DEL-ESPECTRO-GSM-EN-GNURadio)  
