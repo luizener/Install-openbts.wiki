@@ -20,7 +20,13 @@ Para la configuración que se esta realizando, se debe tener una imagen de Ubunt
 
 * Instalar las Guest Additions en Virtualbox 
 
-1. Con la maquina encendida, en la parte superior se encuentra el menu de opciones de VirtualBox, dar clic en dispositivos, allí escoger la opción Insertar la imagen de CD  de las <<Guest Additions>>
+1. Con la maquina encendida, en la parte superior se encuentra el menu de opciones de VirtualBox, dar clic en dispositivos, allí escoger la opción Insertar la imagen de CD  de las Guest Additions.
+
+2. Una vez montada la imagen, abrir una terminal (ctrl + alt + t), y digitar los siguientes comandos:  
+`cd /media/openbts/VBox_GAs_5.2.1`  
+`sudo ./VBoxLinuxAdditions.run`
+
+esperar que el asistente termine de instalar e reiniciar la maquina
 
 
 
