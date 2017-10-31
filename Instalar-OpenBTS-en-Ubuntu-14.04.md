@@ -5,13 +5,12 @@ Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en 
 
 ## 1. Preparación del sistema operativo
 
-Necesario instalar Ubuntu Desktop 14.04 en instalación limpia (para este caso se usa Ubuntu GNOME 14.04.4 LTS 64 bits).
+Necesario instalar Ubuntu Desktop 14.04 en instalación limpia (para este caso se usa Ubuntu  14.04.5 LTS 64 bits).
 
 Luego se procede a actualizar paquetes y repositorios, con el fin de tener el sistema actualizado, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicialización de aplicaciones de openbts requiere upstart), al iniciar el sistema operativo recién instalado se ejecutan las instrucciones
 
 
-`sudo apt-get update `    
-`sudo apt-get upgrade`     
+`sudo apt-get update `       
 
 ## 2. Instalar el driver UHD y paquetes adicionales 
 
@@ -48,9 +47,9 @@ $ git clone https://github.com/RangeNetworks/dev.git
 $ cd dev          
 $./clone.sh     
 
-Verificar que se vaya a compilar la versión 5.0
+Verificar que se vaya a compilar la versión master
 
-$ ./switchto.sh 5.0
+$ ./switchto.sh master
 
 El siguiente paso no está en el handbook, pero se recomienda realizar para garantizar enlaces simbólicos entre los diferentes elementos a instalar, (paso hallado en https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/)
 
@@ -73,42 +72,32 @@ installIfMissing libzmq5 se reemplaza por installIfMissing libzmq3
 
 se dejan como comentario o se eliminan las siguientes lineas
 
-if [ "$MANUFACTURER" == "Ettus" ]; then    
-    installIfMissing libuhd-dev     
-    installIfMissing libuhd003     
-    installIfMissing uhd-host      
-fi     
+`if [ "$MANUFACTURER" == "Ettus" ]; then    `
+    `installIfMissing libuhd-dev     `
+    `installIfMissing libuhd003     `
+    `installIfMissing uhd-host      `
+`fi  `   
 
 Se guarda el archivo sin cambiar el nombre.
 
 Luego se accede a la carpeta libcoredumper
 
-$cd libcoredumper
-
-y se edita también el archivo build.sh, buscando la línea en la que está el enlace de descarga y se reemplaza por este:
-
-sayAndDo wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/google-coredumper/coredumper-$VERSION.tar.gz
-
-se guarda el archivo
-
 luego
-
-$ cd ..
 
 en seguida se ejecuta la instrucción
 
-$ ./build.sh B210
+`$ ./build.sh B210`
 
 
 B210 es la tarjeta que se está configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.
 
 
 
-## 5. Instalacion de OpenBTS y servicios asociados
+## 5. Instalación de OpenBTS y servicios asociados
 
 A continuación se instalan los paquetes *.deb generados en el paso anterior y que se encuentran almacenados en la carpeta
 
-$ cd BUILDS/fecha-de-compilación
+`$ cd BUILDS/fecha-de-compilación`
 
 $ sudo dpkg -i *.deb
 
@@ -118,39 +107,39 @@ Hasta aquí ya esta instalado openbts, se requiere reiniciar el sistema operativ
 
 ## 6. Inicializacion de OpenBTS
 
-Luego de reiniciar, se inician los servicios instalados
+Luego de reiniciar, se abre una terminal y se inician los servicios instalados
 
-$ sudo start sipauthserve    
-$ sudo start smqueue     
-$ sudo start asterisk    
-$ sudo start openbts    
+`sudo start sipauthserve    `
+`sudo start smqueue     `
+`sudo start asterisk    `
+`sudo start openbts`    
 
-Algunos segundos después (con la tarjeta USRP conectada al computador) se activa automáticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo está configurado correctamente. Acto seguido se inicia la interfaz de configuración de OpenBTS, simplemente abriendo una terminal (ctrl+alt+t) y ejecutando
+Algunos segundos después (con la tarjeta USRP conectada al computador) se activa automáticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo está configurado correctamente. Acto seguido se inicia la interfaz de configuración de OpenBTS, desde la misma terminal, ejecutando
 
-$ ./CLI
+`cd /home/openbts/`
+`./CLI`
 
 si no funciona, dirigirse al directorio
 
-$ cd ~/dev/openbts/apps
+`$ cd ~/dev/openbts/apps`
 
 y ejecutar
 
-$ ./OpenBTSCLI
+`$ ./OpenBTSCLI`
 
-## 7. Registro de suscriptores a OpenBTS    
-Ya aquí se puede realizar todo el procedimiento indicado en el handbook para el registro de suscriptores, las configuraciones del transceiver, entre otros. 
+## 7. Registro de suscriptores a OpenBTS
 
-buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instrucción para conocer el número IMSI de la simcard a registrar   
+Desde ek dispositivo movil buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instrucción para conocer el número IMSI de la simcard a registrar   
 
-\> tmsis     
+`tmsis`     
 
 con este dato se procede a registrar el número de abonado deseado (MSIDSN)
  
-$ cd ~/dev/Nodemanager     
-$ ./nmcli.py sipauthserve subscribers create "name" IMSI#### MSIDSN
+`cd ~/dev/Nodemanager `    
+`./nmcli.py sipauthserve subscribers create "name" IMSI#### MSIDSN`
 
 Para revisar los números de abonado agregados a la base de datos se usa     
-$ ./nmcli.py sipauthserve subscribers read    
+`./nmcli.py sipauthserve subscribers read`    
 
 Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre suscriptores, por lo que se realiza un paso adicional indicado a continuación.    
 
@@ -158,31 +147,31 @@ Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre su
 Es necesario, para que asterisk detecte los abonados agregados a sipauthserve a través de Nodemanager, modificar el siguiente archivo, debido a que no encuentra las rutas de lectura adecuados y genera un error al marcar un numero de suscriptor.
 
 
-$ sudo nano /etc/odbcinst.ini
+`sudo nano /etc/odbcinst.ini`
 
-cambiando la ruta del archivo libsqlite3odbc.so, a la ruta en que se tenga almacenado en el sistema.
+cambiando la ruta del archivo `libsqlite3odbc.so`, a la ruta en que se tenga almacenado en el sistema.
 
 ## 9. Por si el paso anterior no funciona adecuadamente     
-Si el paso anterior no funciona adecuadamente, se deben agregar los números telefónicos (MSISDN) manualmente editando el archivo /etc/asterisk/extensions.conf, incluyendo la siguiente línea
+Si el paso anterior no funciona adecuadamente, se deben agregar los números telefónicos (MSISDN) manualmente editando el archivo `/etc/asterisk/extensions.conf`, incluyendo la siguiente línea
 
 
-\# include extensions-custom.conf 
+`# include extensions-custom.conf` 
 
 acto seguido se crea el archivo 
 
-$ sudo nano /etc/asterisk/extensions-custom.conf
+$ `sudo nano /etc/asterisk/extensions-custom.conf`
 
 y se pega la siguiente información
 
-[from-openBTS]    
-exten => _XXXX.,1,Verbose(Dialplan started)    
-same = n,Set(CALLER_IMSI=${CALLERID(num)})    
-same = n,Verbose(Get CID from CALLER_IMSI: ${CALLER_IMSI})    
-same = n,Set(CID=${DB(IMSI/${CALLER_IMSI})})    
-same = n,Set(CALLERID(num)=${CID})     
-same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})      
-same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})      
-same = n,Dial(SIP/00101100010/${IMSI})     
+`[from-openBTS]    `
+`exten => _XXXX.,1,Verbose(Dialplan started)    `
+`same = n,Set(CALLER_IMSI=${CALLERID(num)})    `
+`same = n,Verbose(Get CID from CALLER_IMSI: ${CALLER_IMSI})    `
+`same = n,Set(CID=${DB(IMSI/${CALLER_IMSI})})    `
+`same = n,Set(CALLERID(num)=${CID})     `
+`same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})      `
+`same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})      `
+`same = n,Dial(SIP/00101100010/${IMSI})`     
 
 tener presente las X en la segunda línea, las cuales se deben reemplazar por los primeros números que se haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este número, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
 
