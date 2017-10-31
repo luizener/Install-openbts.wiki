@@ -23,54 +23,53 @@ Esta última en ocasiones presenta problemas de dependencias, las cuales se corr
 
 `sudo apt-get -f install`    
 
-Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde https://sourceforge.net/p/openbts/mailman/message/35276776/ se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la versión UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
+Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde [el mailing list](https://sourceforge.net/p/openbts/mailman/message/35276776/) se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la versión UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
 
-$ wget http://files.ettus.com/binaries/uhd_stable/uhd_003.007.003-release/uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb        
-$ sudo dpkg -i uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb       
+`wget http://files.ettus.com/binaries/uhd_stable/uhd_003.007.003-release/uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb`        
+`sudo dpkg -i uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb`       
 
 Así ya se tiene instalada la tarjeta USRP con la versión de UHD correcta, se recomienda conectar a un puerto USB 3.0 y verificar usando los comandos
 
-$ uhd_find_devices      
-$ uhd_usrp_probe     
+`uhd_find_devices `     
+`uhd_usrp_probe`     
 
 ## 3. Obtención del código fuente
 
-A partir de aquí se pasa al instructivo indicado en el handbook Getting_Started_with_OpenBTS_Range_Networks.pdf  página 25,
-
 Instalar git
 
-$ sudo apt-get install git
+`sudo apt-get install git`
 
 Obtener la carpeta fuente y el código, preferiblemente en una carpeta de fácil acceso
 
-$ git clone https://github.com/RangeNetworks/dev.git     
-$ cd dev          
-$./clone.sh     
+`git clone https://github.com/RangeNetworks/dev.git`     
+`cd dev`          
+`./clone.sh`     
 
 Verificar que se vaya a compilar la versión master
 
-$ ./switchto.sh master
+`./switchto.sh master`
 
-El siguiente paso no está en el handbook, pero se recomienda realizar para garantizar enlaces simbólicos entre los diferentes elementos a instalar, (paso hallado en https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/)
+El siguiente paso se usa para garantizar enlaces simbólicos entre los diferentes elementos a instalar, 
 
-$ cd /liba53     
-$ sudo make install      
-$ sudo ldconfig       
-$ cd ..     
+`cd liba53`     
+`sudo make install`      
+`sudo ldconfig`       
+`cd ..`     
 
 Luego se incluye el repositorio encargado de que funcione correctamente smqueue
 
-$ sudo apt-get install software-properties-common python-software-properties      
-$ sudo add-apt-repository ppa:chris-lea/zeromq     
-$ sudo apt-get update     
+`sudo apt-get install software-properties-common python-software-properties`      
+`sudo add-apt-repository ppa:chris-lea/zeromq`     
+`sudo apt-get update`     
 
 ## 4. Modificaciones necesarias antes de compilar
 
-Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe intentar instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la versión correcta para la tarjeta usada (puede causar errores y abortar el proceso inesperadamente), las líneas a modificar son las siguientes
+Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe intentar instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la versión correcta para la tarjeta usada (puede causar errores y abortar el proceso inesperadamente), por ende se debe reemplazar la linea 133 por esta
 
-installIfMissing libzmq5 se reemplaza por installIfMissing libzmq3
+`installIfMissing libzmq5` // original, se borra
+`installIfMissing libzmq3` // esta se incluye
 
-se dejan como comentario o se eliminan las siguientes lineas
+se dejan como comentario o se eliminan las siguientes lineas (135 a 139)
 
 `if [ "$MANUFACTURER" == "Ettus" ]; then    `
     `installIfMissing libuhd-dev     `
@@ -80,26 +79,18 @@ se dejan como comentario o se eliminan las siguientes lineas
 
 Se guarda el archivo sin cambiar el nombre.
 
-Luego se accede a la carpeta libcoredumper
-
-luego
-
-en seguida se ejecuta la instrucción
-
-`$ ./build.sh B210`
-
-
+en seguida se ejecuta la instrucción `./build.sh B210`, la cual genera todos los paquetes necesarios  
 B210 es la tarjeta que se está configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.
 
 
 
 ## 5. Instalación de OpenBTS y servicios asociados
 
-A continuación se instalan los paquetes *.deb generados en el paso anterior y que se encuentran almacenados en la carpeta
+A continuación se instalan los paquetes `*.deb` generados en el paso anterior y que se encuentran almacenados en la carpeta
 
-`$ cd BUILDS/fecha-de-compilación`
+`cd BUILDS/fecha-de-compilación`
 
-$ sudo dpkg -i *.deb
+`sudo dpkg -i *.deb`
 
 Terminando la instalación de los paquetes pedirá 2 veces confirmación de reemplazo de 2 configuraciones del sistema y ser reemplazados por configuraciones necesarias de openbts, a lo que se responde afirmativamente, (esto con el fin de que asterisk funcione correctamente).
 
@@ -121,15 +112,15 @@ Algunos segundos después (con la tarjeta USRP conectada al computador) se activ
 
 si no funciona, dirigirse al directorio
 
-`$ cd ~/dev/openbts/apps`
+`cd ~/dev/openbts/apps`
 
 y ejecutar
 
-`$ ./OpenBTSCLI`
+`./OpenBTSCLI`
 
 ## 7. Registro de suscriptores a OpenBTS
 
-Desde ek dispositivo movil buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instrucción para conocer el número IMSI de la simcard a registrar   
+Desde el dispositivo movil buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instrucción para conocer el número IMSI de la simcard a registrar   
 
 `tmsis`     
 
