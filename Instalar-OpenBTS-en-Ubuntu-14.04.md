@@ -70,11 +70,11 @@ Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya
 
 se dejan como comentario o se eliminan las siguientes lineas (135 a 139)
 
-`if [ "$MANUFACTURER" == "Ettus" ]; then    `
-    `installIfMissing libuhd-dev     `
-    `installIfMissing libuhd003     `
-    `installIfMissing uhd-host      `
-`fi  `   
+`if [ "$MANUFACTURER" == "Ettus" ]; then`    
+    `installIfMissing libuhd-dev `  
+    `installIfMissing libuhd003`  
+    `installIfMissing uhd-host`  
+`fi  `     
 
 Se guarda el archivo sin cambiar el nombre.
 
@@ -93,84 +93,84 @@ Terminando la instalación de los paquetes pedirá 2 veces confirmación de reem
 
 Hasta aquí ya esta instalado openbts, se requiere reiniciar el sistema operativo para que todos los cambios realizados queden asignados correctamente.
 
-## 6. Inicializacion de OpenBTS
+## 6. Inicializacion de OpenBTS  
 
 Luego de reiniciar, se abre una terminal y se inician los servicios instalados
 
-`sudo start sipauthserve`
-`sudo start smqueue`
-`sudo start asterisk`
-`sudo start openbts`    
+`sudo start sipauthserve`  
+`sudo start smqueue`  
+`sudo start asterisk`  
+`sudo start openbts`      
 
 Algunos segundos después (con la tarjeta USRP conectada al computador) se activa automáticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo está configurado correctamente. Acto seguido se inicia la interfaz de configuración de OpenBTS, desde la misma terminal, ejecutando
 
-`cd /home/openbts/`
-`./CLI`
+`cd /home/openbts/`  
+`./CLI`  
 
-si no funciona, dirigirse al directorio
+si no funciona, dirigirse al directorio  
 
-`cd ~/dev/openbts/apps`
+`cd ~/dev/openbts/apps`  
 
-y ejecutar
+y ejecutar  
 
-`./OpenBTSCLI`
+`./OpenBTSCLI`  
 
-## 7. Registro de suscriptores a OpenBTS
+## 7. Registro de suscriptores a OpenBTS  
 
-Desde el dispositivo movil buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instrucción para conocer el número IMSI de la simcard a registrar   
+Desde el dispositivo movil buscar la red en cada celular que se desea registrar e intentar registrar, luego en OpenBTS digitar la siguiente instrucción para conocer el número IMSI de la simcard a registrar     
 
-`tmsis`     
+`tmsis`      
 
-con este dato se procede a registrar el número de abonado deseado (MSIDSN)
+con este dato se procede a registrar el número de abonado deseado (MSIDSN)  
  
-`cd ~/dev/Nodemanager `    
-`./nmcli.py sipauthserve subscribers create "name" IMSI#### MSIDSN`
+`cd ~/dev/Nodemanager `      
+`./nmcli.py sipauthserve subscribers create "name" IMSI#### MSIDSN`  
 
-Para revisar los números de abonado agregados a la base de datos se usa     
-`./nmcli.py sipauthserve subscribers read`    
+Para revisar los números de abonado agregados a la base de datos se usa      
+`./nmcli.py sipauthserve subscribers read`      
 
-Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre suscriptores, por lo que se realiza un paso adicional indicado a continuación.    
+Las llamadas de prueba funcionan bien, pero no hay servicio de llamadas entre suscriptores, por lo que se realiza un paso adicional indicado a continuación.      
 
 ## 8. Configuración adicional de Asterisk para esta versión    
-Es necesario, para que asterisk detecte los abonados agregados a sipauthserve a través de Nodemanager, modificar el siguiente archivo, debido a que no encuentra las rutas de lectura adecuados y genera un error al marcar un numero de suscriptor.
+Es necesario, para que asterisk detecte los abonados agregados a sipauthserve a través de Nodemanager, modificar el siguiente archivo, debido a que no encuentra las rutas de lectura adecuados y genera un error al marcar un numero de suscriptor.  
 
 
-`sudo nano /etc/odbcinst.ini`
+`sudo nano /etc/odbcinst.ini`  
+ 
+cambiando la ruta del archivo `libsqlite3odbc.so`, a la ruta en que se tenga almacenado en el sistema.  
 
-cambiando la ruta del archivo `libsqlite3odbc.so`, a la ruta en que se tenga almacenado en el sistema.
-
-## 9. Por si el paso anterior no funciona adecuadamente     
-Si el paso anterior no funciona adecuadamente, se deben agregar los números telefónicos (MSISDN) manualmente editando el archivo `/etc/asterisk/extensions.conf`, incluyendo la siguiente línea
+## 9. Por si el paso anterior no funciona adecuadamente      
+Si el paso anterior no funciona adecuadamente, se deben agregar los números telefónicos (MSISDN) manualmente editando el archivo `/etc/asterisk/extensions.conf`, incluyendo la siguiente línea  
 
 
-`# include extensions-custom.conf` 
+`# include extensions-custom.conf`   
 
-acto seguido se crea el archivo 
+acto seguido se crea el archivo   
 
-$ `sudo nano /etc/asterisk/extensions-custom.conf`
+$ `sudo nano /etc/asterisk/extensions-custom.conf`  
 
-y se pega la siguiente información
+y se pega la siguiente información  
 
-`[from-openBTS]    `
-`exten => _XXXX.,1,Verbose(Dialplan started)    `
-`same = n,Set(CALLER_IMSI=${CALLERID(num)})    `
-`same = n,Verbose(Get CID from CALLER_IMSI: ${CALLER_IMSI})    `
-`same = n,Set(CID=${DB(IMSI/${CALLER_IMSI})})    `
+`[from-openBTS]    `   
+`exten => _XXXX.,1,Verbose(Dialplan started)    `  
+`same = n,Set(CALLER_IMSI=${CALLERID(num)})    `  
+`same = n,Verbose(Get CID from CALLER_IMSI: ${CALLER_IMSI})    `  
+`same = n,Set(CID=${DB(IMSI/${CALLER_IMSI})})    `  
 `same = n,Set(CALLERID(num)=${CID})     `
-`same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})      `
-`same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})      `
-`same = n,Dial(SIP/00101100010/${IMSI})`     
+`same = n,Verbose(Get IMSI from EXTEN: ${EXTEN})      `  
+`same = n,Set(IMSI=${DB(PHONENUMBER/${EXTEN})})      `  
+`same = n,Dial(SIP/00101100010/${IMSI})`       
 
-tener presente las X en la segunda línea, las cuales se deben reemplazar por los primeros números que se haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este número, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.
+tener presente las X en la segunda línea, las cuales se deben reemplazar por los primeros números que se haya elegido (los mismos registrados en Nodemanager), y así asterisk sabrá que debe permitir aquellos números que empiecen por este número, ejemplo si usted elige 456-1234567 se recomienda que coloque en la parte resaltada los números 456.  
 
-despues de editar y guardar los archivos mencionados se agregan los IMSI junto al MSISDN asignado usando
+despues de editar y guardar los archivos mencionados se agregan los IMSI junto al MSISDN asignado usando  
 
-$ sudo asterisk -rx "database put IMSI IMSI####### MSISDN"    
+$ sudo asterisk -rx "database put IMSI IMSI####### MSISDN"     
 $ sudo asterisk -rx "database put PHONENUMBER MSISDN IMSI#######"    
 
-Se debe realizar el paso anterior para cada suscriptor, es necesario realizar ambas instrucciones, aunque parezca redundante, ya que asi Asterisk entiende que para cada registro se va a tener entrada y salida de llamadas de manera correcta.
+Se debe realizar el paso anterior para cada suscriptor, es necesario realizar ambas instrucciones, aunque parezca redundante, ya que asi Asterisk entiende que para cada registro se va a tener entrada y salida de llamadas de manera correcta.  
 
-El siguiente paso es verificar que los números se hayan incluido correctamente, usando la instrucción
+El siguiente paso es verificar que los números se hayan incluido correctamente, usando la instrucción  
 
 $ sudo asterisk -rx "database show"    
 
@@ -178,13 +178,13 @@ Luego se guardan los cambios de configuración realizados en asterisk usando
 
 $ sudo asterisk -rx "dialplan reload"    
 
-Recuerde que cada nuevo número a aprovisionar debe estar en el listado NodeManager y en Asterisk usando los procedimientos adecuados. (No es necesario volver a editar los archivos de asterisk, este procedimiento solamente debe realizarse una vez).
+Recuerde que cada nuevo número a aprovisionar debe estar en el listado NodeManager y en Asterisk usando los procedimientos adecuados. (No es necesario volver a editar los archivos de asterisk, este procedimiento solamente debe realizarse una vez).  
 
-# Referencias
+# Referencias  
 
-https://sourceforge.net/p/openbts/mailman/openbts-discuss/
+https://sourceforge.net/p/openbts/mailman/openbts-discuss/  
 
-https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/
+https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/  
 
-[Esquematico](https://ibb.co/ntyhrR)
+[Esquematico](https://ibb.co/ntyhrR)  
 
