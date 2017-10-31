@@ -28,5 +28,4 @@ Para la configuración que se está realizando, se debe tener una imagen de Ubun
 
 Esperar que el asistente termine de instalar e reiniciar la maquina
 
-
-
+De aqui en adelante, la configuración de OpenBTS la encuentras en [el siguiente enlace](https://github.com/luizener/Install-openbts/wiki/Instalar-OpenBTS-en-Ubuntu-14.04)
