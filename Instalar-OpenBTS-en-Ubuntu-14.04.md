@@ -7,7 +7,7 @@ Las nuevas versiones de openbts liberadas por Range Networks incluye mejoras en 
 
 Necesario instalar Ubuntu Desktop 14.04 en instalación limpia (para este caso se usa Ubuntu  14.04.5 LTS 64 bits).
 
-Luego se procede a actualizar paquetes y repositorios, con el fin de tener el sistema actualizado, no se recomienda actualizar a Ubuntu 16.04 LTS por problemas de compatibilidad debido al cambio del sistema de ficheros upstart por systemd (la inicialización de aplicaciones de openbts requiere upstart), al iniciar el sistema operativo recién instalado se ejecutan las instrucciones
+Luego se procede a actualizar paquetes y repositorios con el fin de tener el sistema actualizado,  al iniciar el sistema operativo recién instalado se ejecutan las instrucciones
 
 
 `sudo apt-get update `       
@@ -16,21 +16,20 @@ Luego se procede a actualizar paquetes y repositorios, con el fin de tener el si
 
 Instalar los siguientes paquetes adicionales requeridos previamente a la instalación del driver UHD y de openbts
 
-`sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf`      
-`sudo apt-get install libboost-all-dev`      
+`sudo apt-get install g++ erlang libreadline6-dev bind9 ntp autoconf libboost-all-dev`          
 
-Esta última en ocasiones presenta problemas de dependencias, las cuales se corrigen usando el comando
+Si se presenta algún error ejecutar la siguiente linea de comando y repetir todo el proceso 2.
 
 `sudo apt-get -f install`    
 
-Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde [el mailing list](https://sourceforge.net/p/openbts/mailman/message/35276776/) se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la versión UHD sea compatible para su sistema operativo x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
+Luego es necesario descargar una versión de UHD que funcione con la tarjeta B210, desde [el mailing list](https://sourceforge.net/p/openbts/mailman/message/35276776/) se recomienda la versión 003.007.003, la cual se descarga e instala (se debe tener presente que la versión UHD sea compatible para su sistema operativo: x86_64 para arquitectura de 64 bits y i686 para arquitectura de 32 bits.
 
 `wget http://files.ettus.com/binaries/uhd_stable/uhd_003.007.003-release/uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb`        
 `sudo dpkg -i uhd_003.007.003-release_Ubuntu-14.04-x86_64.deb`       
 
 Así ya se tiene instalada la tarjeta USRP con la versión de UHD correcta, se recomienda conectar a un puerto USB 3.0 y verificar usando los comandos
 
-`uhd_find_devices `     
+`uhd_find_devices`     
 `uhd_usrp_probe`     
 
 ## 3. Obtención del código fuente
@@ -66,8 +65,8 @@ Luego se incluye el repositorio encargado de que funcione correctamente smqueue
 
 Acto seguido, con un editor de texto se procede a editar el archivo build.sh, ya que hay una dependencia que no se cumple (Ubuntu 14.04 incluye el paquete libzmq3 y no permite instalar libzmq5) y tampoco se debe intentar instalar la versión por defecto en Ubuntu de UHD ya que previamente se ha instalado la versión correcta para la tarjeta usada (puede causar errores y abortar el proceso inesperadamente), por ende se debe reemplazar la linea 133 por esta
 
-`installIfMissing libzmq5` // original, se borra
-`installIfMissing libzmq3` // esta se incluye
+`installIfMissing libzmq5` // original, se borra  
+`installIfMissing libzmq3` // esta se incluye  
 
 se dejan como comentario o se eliminan las siguientes lineas (135 a 139)
 
@@ -79,12 +78,10 @@ se dejan como comentario o se eliminan las siguientes lineas (135 a 139)
 
 Se guarda el archivo sin cambiar el nombre.
 
-en seguida se ejecuta la instrucción `./build.sh B210`, la cual genera todos los paquetes necesarios  
-B210 es la tarjeta que se está configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.
+en seguida se ejecuta la instrucción `./build.sh B210`, la cual genera todos los paquetes necesarios.    
+B210 es la tarjeta que se está configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.  
 
-
-
-## 5. Instalación de OpenBTS y servicios asociados
+## 5. Instalación de OpenBTS y servicios asociados  
 
 A continuación se instalan los paquetes `*.deb` generados en el paso anterior y que se encuentran almacenados en la carpeta
 
@@ -100,9 +97,9 @@ Hasta aquí ya esta instalado openbts, se requiere reiniciar el sistema operativ
 
 Luego de reiniciar, se abre una terminal y se inician los servicios instalados
 
-`sudo start sipauthserve    `
-`sudo start smqueue     `
-`sudo start asterisk    `
+`sudo start sipauthserve`
+`sudo start smqueue`
+`sudo start asterisk`
 `sudo start openbts`    
 
 Algunos segundos después (con la tarjeta USRP conectada al computador) se activa automáticamente el transceiver de la tarjeta, (los LED RX y TX de la USRP se encienden) indicando que todo está configurado correctamente. Acto seguido se inicia la interfaz de configuración de OpenBTS, desde la misma terminal, ejecutando
@@ -189,5 +186,5 @@ https://sourceforge.net/p/openbts/mailman/openbts-discuss/
 
 https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/
 
-![Esquematico](https://ibb.co/ntyhrR)
+[Esquematico](https://ibb.co/ntyhrR)
 
