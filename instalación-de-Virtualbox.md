@@ -14,3 +14,5 @@ Al terminar la descarga, dar doble clic sobre el archivo descargado, este abrira
 3. Instalcion del sistema operativo  
 
 Para la configuración que se esta realizando, se debe tener una imagen de Ubuntu 14.04.5 64 bits, se puede descargar desde [aqui](http://releases.ubuntu.com/14.04/ubuntu-14.04.5-desktop-amd64.iso)
+
+1. Se debe hacer una memoria booteable con [este programa](https://www.linuxliveusb.com/downloads/?stable)
