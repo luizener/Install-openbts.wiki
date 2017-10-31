@@ -186,5 +186,5 @@ https://sourceforge.net/p/openbts/mailman/openbts-discuss/
 
 https://antonraharja.com/2016/03/16/instalasi-dan-konfigurasi-openbts-5-0/  
 
-[Esquematico](https://ibb.co/ntyhrR)  
+[Libro guia](http://openbts.org/site/wp-content/uploads/ebook/Getting_Started_with_OpenBTS_Range_Networks.pdf)  
 
