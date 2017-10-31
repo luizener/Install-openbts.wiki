@@ -11,8 +11,16 @@ Descargar el instalador de: [Descarga VirtualBox](http://download.virtualbox.org
 
 Al terminar la descarga, dar doble clic sobre el archivo descargado, este abrira una ventana de VirtualBox, Solamente debe dar clic al boton instalar.
 
-3. Instalcion del sistema operativo  
+3. Instalación del sistema operativo  
 
 Para la configuración que se esta realizando, se debe tener una imagen de Ubuntu 14.04.5 64 bits, se puede descargar desde [aqui](http://releases.ubuntu.com/14.04/ubuntu-14.04.5-desktop-amd64.iso)
 
-1. Se debe hacer una memoria booteable con [este programa](https://www.linuxliveusb.com/downloads/?stable)
+* Seguir el siguiente tutorial para [instalar ubuntu en la maquina virtual](https://www.youtube.com/watch?v=eKUH3p4pxuA)  
+* Despues de instalado, el sistema debe iniciar con normalidad.
+
+* Instalar las Guest Additions en Virtualbox 
+
+1. Con la maquina encendida, en la parte superior se encuentra el menu de opciones de VirtualBox, dar clic en dispositivos, allí escoger la opción Insertar la imagen de CD  de las <<Guest Additions>>
+
+
+
