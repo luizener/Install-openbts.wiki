@@ -164,7 +164,7 @@ a continuación, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta o
 
 Ubicarse en la ruta 
 
-`cd /home/ubuntu/documents/OpenBTS/dev/openbts/apps/`
+`cd /home/ubuntu/Documents/OpenBTS/dev/openbts/apps/`
 
 y ejecutar
 
