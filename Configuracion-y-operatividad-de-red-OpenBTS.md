@@ -9,6 +9,13 @@ Una red GSM
 * Analizador de espectro.
 * Teléfono celular con SIM card y bandas abiertas.
 
+## Documentación de consulta
+
+* []()
+* [Libro Instalación y configuración OpenBTS](http://openbts.org/site/wp-content/uploads/ebook/Getting_Started_with_OpenBTS_Range_Networks.pdf) 
+* []()
+
+
 ## Actividad de laboratorio  
 
 Se va a verificar que la red BTS funcione adecuadamente y que los parámetros de configuración concuerden con la teoría, para ello es necesario verificar en esta práctica cada uno de los canales de la red BTS en uso.
