@@ -5,13 +5,13 @@ Una red GSM
 ## Materiales necesarios  
 
 * Computador con OpenBTS instalado, o live USB configurada con OpenBTS.
-* tarjeta USRP B210.
+* Tarjeta USRP B210.
 * Analizador de espectro.
 * Teléfono celular con SIM card y bandas abiertas.
 
 ## Documentación de consulta
 
-* []()
+* [Estándar GSM](http://catarina.udlap.mx/u_dl_a/tales/documentos/lem/hernandez_c_a/capitulo3.pdf)
 * [Libro Instalación y configuración OpenBTS](http://openbts.org/site/wp-content/uploads/ebook/Getting_Started_with_OpenBTS_Range_Networks.pdf) 
 * []()
 
@@ -27,9 +27,9 @@ Es necesario verificar que los servicios de la BTS se estén ejecutando normalme
 `cd /home/openbts`  
 `./CLI`  
 
-desde aqui se va a poder interactuar con todos los parámetros de la red.
+Desde aquí se va a poder interactuar con todos los parámetros de la red.
 
-En dado caso que los servicios no estén inicializados, verificar en la guía de instalación que se usó, (ubuntu 14.04 ó ubuntu 16.04) ya que para cada sistema se debe inicializar los servicios de manera diferente.
+En dado caso que los servicios no estén inicializados, verificar en la guía de instalación que se usó, (Ubuntu 14.04 o Ubuntu 16.04) ya que para cada sistema se debe inicializar los servicios de manera diferente.
 
 2. Calibración de la USRP para usar en OpenBTS  
 
@@ -67,7 +67,7 @@ La estación base necesita un canal central para estar monitoreando la red y pro
 
 `config GSM.Radio.C0`
 
-Para la banda seleccionada, en este caso GSM850, verificar que los canales de UpLink y DownLink sean los establecidos por la norma y que se puede calcular con la siguiente formula:
+Para la banda seleccionada, en este caso GSM850, verificar que los canales de UpLink y DownLink sean los esperados y que se puede calcular con la siguiente formula:
 
 Para Uplink
 
@@ -79,7 +79,7 @@ Para downlink
 `fdow=fup(n) + 45 `
 En seguida cambiar el ARFCN por uno indicado durante la prueba de laboratorio, ya que todas las BTS van a estar en la misma banda, pero en diferente canal.
 
-los valores validos para el estandar GSM850 son de 128 hasta 251, teniendo como precaución que se debe garantizar una separación en frecuencia de minimo 3 valores, para evitar interferencia entre las señales.  
+Los valores válidos para el estándar GSM850 son de 128 hasta 251, teniendo como precaución que se debe garantizar una separación en frecuencia de mínimo 3 valores, para evitar interferencia entre las señales.  
 
 Luego se reinicia el servicio usando
 
@@ -87,9 +87,34 @@ Luego se reinicia el servicio usando
 
 Se recomienda detener el servicio openbts y ejecutarlo de nuevo de acuerdo al sistema operativo usado. Esperar unos segundos y en seguida ejecutar otra vez la interfaz de configuración de OpenBTS  
 
-4. Verificación de la señal en frecuencia  
+4. Inclusión de un abonado a la red:  
+
+Antes de continuar con las pruebas es necesario vincular un abonado (suscriptor) a la red BTS, para lo cual es necesario realizar el siguiente procedimiento:
+
+* Hacer la red pública, con el fin de que cualquier teléfono dentro del alcance pueda conectarse a la red
+
+Es tan fácil cómo digitar desde la interfaz de configuración de OpenBTS
+
+`config Control.LUR.OpenRegistration .*`  
+
+Luego desde el móvil buscar las redes disponibles e intentar conectarse a la red BTS.
+
+* Verificar que la BTS detecte el teléfono  
+
+La red tiene diversas bases de datos en las cuales almacena la información de la red, aquí se va a verificar que la red obtuvo los números [IMSI](http://www.fdewi.org/CJA/workshops_train/Electronic%20Surveillance/What%20Is%20IMSI%20Number.pdf) e [IMEI](http://www.fdewi.org/CJA/workshops_train/Electronic%20Surveillance/What%20is%20an%20IMEI%20number.pdf), esta operación se realiza con el siguiente comando desde la interfaz de configuración:
+
+`tmsis`  
+
+* Registrar el móvil a la red BTS  
+
+Esta parte se realiza desde el teléfono, en este punto ya se debe estar conectado a la red, verificar que sea así y luego enviar un mensaje de texto al número 101 con el número que desea tener como abonado a la red, (este debe tener entre 7 y 10 números).
+
+Se pueden realizar pruebas de funcionamiento llamando al número 2600 (echo) o 2602 (tone).
+
+* Verificación de la señal en frecuencia  
 
 Con la red BTS operando con normalidad, conectar la salida de tarjeta Tx al analizador de espectro configurado para recibir la señal en la frecuencia configurada
 
+Ajuste el centro de frecuencia del analizador en la frecuencia de UpLink configurada previamente, luego realice una llamada de prueba al 2600 o 2602, al conectar la llamada debe ver en el analizador de espectro la variación de la potencia en la frecuencia base configurada
 
 
