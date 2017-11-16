@@ -1,14 +1,5 @@
 # Introducción
 
-asterisk es un sistema de aprovisionamiento PBX sobre IP, en este caso se usa el protocolo SIP, al ejecutar la interfaz de asterisk con verbose (modo detallado) aparece el estado de la llamada, el IMSI que establece la llamada, el IMSI que recibe la llamada, el identificador completo de red (MCC MNC LAC CI) donde
-
-**MCC, Mobile Country Code, codigo del país**
-**MNC, Mobile Network Code, código de la red**
-**LAC, Location Area Code, código del área de localización de la celda de transmisión**
-**CI, Cell ID, codigo de identificación de la celda que está transmitiendo**
-
-(Como recomendación no modificar estos valores, ya que se está trabajando con una red de prueba y colocar valores comerciales puede acarrear multas y las sanciones que determinen las leyes vigentes).  
-
 
 # Descripción de la actividad  
 
@@ -121,6 +112,15 @@ Ahora, con este mismo método, proceda a conectar varios teléfonos, con el fin 
 `sudo asterisk -vvvvvr`  
 
 
+
+asterisk es un sistema de aprovisionamiento PBX sobre IP, en este caso se usa el protocolo SIP, al ejecutar la interfaz de asterisk con verbose (modo detallado) aparece el estado de la llamada, el IMSI que establece la llamada, el IMSI que recibe la llamada, el identificador completo de red (MCC MNC LAC CI) donde
+
+**MCC, Mobile Country Code, codigo del país**
+**MNC, Mobile Network Code, código de la red**
+**LAC, Location Area Code, código del área de localización de la celda de transmisión**
+**CI, Cell ID, codigo de identificación de la celda que está transmitiendo**
+
+(Como recomendación no modificar estos valores, ya que se está trabajando con una red de prueba y colocar valores comerciales puede acarrear multas y las sanciones que determinen las leyes vigentes).  
 
 
 
