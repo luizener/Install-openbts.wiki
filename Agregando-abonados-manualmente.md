@@ -2,8 +2,8 @@
 
 # Descripción de la actividad  
 
-1. Averiguar en que frecuencia trabaja el operador de telefonía al que esta inscrito el telefono a usar en la práctica.  
-2. Determinár por medio de la experimentación los canales de uplink y downlink que el operador asigna a la linea analizada  
+1. Agregar abonados a la red BTS de forma manual, con el fin de tener el control de las personas que pueden usar los servicios de red. (Seguridad de la red)  
+2. Verificar opetatividad de la red, realizando llamadas y enviando mensajes entre los abonados. 
 
 
 # Materiales necesarios  
@@ -134,7 +134,7 @@ asterisk es un sistema de aprovisionamiento PBX sobre IP, en este caso se usa el
 **LAC, Location Area Code, código del área de localización de la celda de transmisión**
 **CI, Cell ID, codigo de identificación de la celda que está transmitiendo**
 
-(Como recomendación no modificar estos valores, ya que se está trabajando con una red de prueba y colocar valores comerciales puede acarrear multas y as sanciones que determinen las leyes vigentes).
+(Como recomendación no modificar estos valores, ya que se está trabajando con una red de prueba y colocar valores comerciales puede acarrear multas y las sanciones que determinen las leyes vigentes).
 
 
 
