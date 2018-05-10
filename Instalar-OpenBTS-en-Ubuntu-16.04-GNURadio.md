@@ -155,7 +155,7 @@ Recuerde reiniciar el sistema en este punto para que todas las configuraciones q
 
 a continuación, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta openbts_systemd_scripts  ejecutar el script 
 
-`cd /home/buntu/documents/OpenBTS/openbts_systemd_scripts/`  
+`cd /home/ubuntu/Documents/OpenBTS/openbts_systemd_scripts/`  
 
 `./openbts-start.sh` 
 
