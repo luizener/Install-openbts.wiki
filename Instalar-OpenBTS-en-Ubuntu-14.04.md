@@ -78,7 +78,8 @@ se dejan como comentario o se eliminan las siguientes lineas (135 a 139)
 
 Se guarda el archivo sin cambiar el nombre.
 
-en seguida se ejecuta la instrucción `./build.sh B210`, la cual genera todos los paquetes necesarios.    
+
+en seguida se ejecuta la instrucción `./build.sh B210`, este procedimiento es demorado y depende de las características técnicas del equipo usado (hardware) y de la conexión a internet. Esta instrucción genera todos los paquetes necesarios.    
 B210 es la tarjeta que se está configurando, esta referencia se cambia si es otro el modelo de tarjeta USRP que se requiere configurar.  
 
 ## 5. Instalación de OpenBTS y servicios asociados  
