@@ -163,10 +163,10 @@ a continuación, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta o
 
 si algo no se ejecuta, desde la terminal ejecute las siguientes instrucciones.  
 
-`systemctl start openbts`
-`systemctl start smqueue`
-`systemctl start sipauthserve`
-`systemctl start asterisk`
+`systemctl start openbts`  
+`systemctl start smqueue`  
+`systemctl start sipauthserve`  
+`systemctl start asterisk`  
 
 
 ## 7. Ejecutar OpenBTS
