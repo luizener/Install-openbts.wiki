@@ -159,7 +159,14 @@ a continuación, ingresar nuevamente a la carpeta OpenBTS, entrar a la carpeta o
 
 `./openbts-start.sh` 
 
- 
+ Recomendación  
+
+si algo no se ejecuta, desde la terminal ejecute las siguientes instrucciones  
+
+`./openbts-start.sh`
+`./openbts-start.sh`
+`./openbts-start.sh`
+
 ## 7. Ejecutar OpenBTS
 
 Ubicarse en la ruta 
