@@ -31,7 +31,7 @@ Para la configuración que se está realizando, se debe tener una imagen de Ubun
 4. Instalar el driver de la USRP en el sistema anfitrion.  
 Para que la tarjeta USRP B210 funcione en la máquina virtual, primero se debe instalar el driver correspondiente en el sistema operativo del equipo, (en este caso Windows).
 
-* Descargar e instalar el driver UHD [aqui.](http://files.ettus.com/binaries/uhd/latest_release/uhd_3.9.7-release_Win64_VS2015.exe)   
+* Descargar e instalar el driver UHD [aqui.](http://files.ettus.com/binaries/uhd/uhd_003.009.007-release/uhd_3.9.7-release_Win64_VS2015.exe)   
 * Conectar la USRP al computador en un puerto USB libre, este debe reconocer el dispositivo cómo WestBrige device ó Ettus Research LLC USRP B200.  
 * Abrir VirtualBox, en configuración elegir USB y allí, seleccionar la compatibilidad con USB 3.0 y agregar el dispositivo a la lista.  
 
