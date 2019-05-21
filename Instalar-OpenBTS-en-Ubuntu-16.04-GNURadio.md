@@ -142,9 +142,9 @@ Para inicializar los servicios Asterisk, SIPAuthserve, SMQeue y OpenBTS es neces
 
 `git clone https://github.com/nadiia-kotelnikova/openbts_systemd_scripts.git`  
 
-entrar a la carpeta recien descargada y acceder a la carpeta systemctl
+entrar a la carpeta recien descargada y acceder a la carpeta systemd
 
-`cd openbts_systemd_scripts/systemctl`
+`cd openbts_systemd_scripts/systemd      
 
 copiar todos los archivos de que se encuentran dentro de la carpeta en /etc/systemd/system/
 
